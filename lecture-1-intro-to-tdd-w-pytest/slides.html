@@ -30,6 +30,7 @@
   <h1>Write the test first</h1>
   <p class="sub">Test Driven Development with pytest: watch a test fail, make it pass, then clean up. All of it typed and run live.</p>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Today we write the test before the code, using pytest: watch it fail, make it pass, clean up.</p>
     <p><b>Before class</b> (demo-kit/RUNBOOK.md): this deck open in <b>Chrome</b> with internet (the editor and Python load once). In your own terminal: <code>pip install pytest</code>, <code>pytest --version</code>.</p>
     <p>Press <b>T</b>. Students open VS Code and a terminal: <code>mkdir tdd-pytest</code>, <code>cd tdd-pytest</code>, <code>code .</code></p>
     <p><b>The code slides are a real editor.</b> Type live (each slide's notes have <b>TYPE THIS</b>), <b>Ctrl+S</b> saves, then click the terminal and type the command. <b>Backup:</b> <b>N</b> types the next chunk, <b>R</b> runs the command.</p>
@@ -45,6 +46,7 @@
     <li>And we write the test <b>first</b>, then the code</li>
   </ul>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> How did you know your code worked? Today we get tests that say what broke.</p>
     <p>The spec files are in yesterday's homework repos (Factorial, Roman Numerals, Fibonacci): each line is <code>console.log(factorial(4) === 24)</code> or <code>print(factorial(8) == 40320)</code>.</p>
     <p>Ask chat: "If a spec printed false, how would you find the bug?" (print statements, guessing).</p>
     <p>"A real test framework tells you the line, the value it got, and the value it wanted."</p>
@@ -55,6 +57,7 @@
   <img src="../diagrams/TD1-01-red-green-refactor.png" alt="Red, Green, Refactor: the test comes first. Red: write a test for code that doesn't exist yet; pytest fails. Green: write the minimum code to make it pass; pytest passes. Refactor: clean the code up; pytest still passes. Then the next feature starts at red again. Example: test_example.py asserts add_two_numbers(2, 2) == 4, which is red with an ImportError because there is no function yet; example.py defines add_two_numbers, which is green with 1 passed. If you never saw it fail, you don't know the test can catch a bug.">
   <div class="src">diagrams/TD1-01-red-green-refactor.tldr</div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> The loop for today: red, green, refactor.</p>
     <ul>
       <li><b>Red:</b> a failing test proves the code is incomplete.</li>
       <li><b>Green:</b> the <b>minimum</b> code to pass. Not the perfect code.</li>
@@ -74,6 +77,7 @@
   </div>
   <p class="bottomline" style="margin-top:40px">The test is the requirement, written as code.</p>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Why write tests first: reliability, documentation and safe changes.</p>
     <p>Read one line per card. Ask: "Which of these would have saved you time on yesterday's homework?"</p>
   </aside>
 </section>
@@ -99,6 +103,7 @@ code .</pre>
     <li>pytest <b>finds</b> tests by their names, and has plugins for reports, coverage and CI.</li>
   </ul>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Everyone installs pytest and makes a folder for today.</p>
     <p><b>** YOUR TERMINAL, about 2 minutes. **</b> Thumbs up when <code>pytest --version</code> prints <code>pytest 8.x</code>.</p>
     <p><b>Mac "command not found: pip":</b> <code>pip3 install pytest</code>, or <code>python3 -m pip install pytest</code>. Then <code>python3 -m pytest</code> works even if <code>pytest</code> isn't on the PATH.</p>
   </aside>
@@ -108,6 +113,7 @@ code .</pre>
   <img src="../diagrams/TD1-02-pytest-finds.png" alt="How pytest finds your tests. Files: test_example.py is found, example_test.py is found, example.py is not a test file, mytests.py is not found. Functions inside a test file: test_add and test_divide are found; check_add and add_test are not. Inside, a plain assert with something that is True or False, such as assert add_two_numbers(2, 2) == 4. pytest alone runs every test file in the folder; pytest test_example.py runs one file.">
   <div class="src">diagrams/TD1-02-pytest-finds.tldr</div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> How pytest finds your tests: the file and function names matter.</p>
     <p>"Get the name wrong and pytest doesn't complain: the test just isn't there." That's the curriculum's <b>test discovery</b> error.</p>
     <p>Files: <code>test_&lt;name&gt;.py</code> (pytest also accepts <code>&lt;name&gt;_test.py</code>). Functions: <code>test_&lt;name&gt;</code>.</p>
   </aside>
@@ -128,6 +134,7 @@ def test_add_two_numbers():
     return num_one + num_two</script>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> We go through the loop once for real: write a test, watch it fail, then write the code that makes it pass.</p>
     <p><b>** CODE ALONG, about 7 minutes. **</b> Students: <code>test_example.py</code> and an <b>empty</b> <code>example.py</code>.</p>
     <div class="typecode"><p class="th">TYPE THIS, in order</p>
     <p class="tf"><b>test_example.py</b> · part 1</p>
@@ -167,6 +174,7 @@ def test_add_two_numbers():
   <img src="../diagrams/TD1-03-reading-pytest.png" alt="Reading pytest: one character per test, then the story. Example output: collected 4 items; test_example.py one dot at 25 percent; test_assertions.py dot dot F at 100 percent; a FAILURES section for test_shopping_list with the failing line marked by a greater-than sign and E lines showing the AssertionError and that the right side contains one more item, jam; and the summary 1 failed, 3 passed. Key: a dot is passed, F is failed because the assert was False, E is an error that crashed before testing. Exit code with echo $?: 0 all passed, 1 some failed, 2 error or interrupted, 5 no tests found. Computers read the exit code: a CI pipeline blocks your merge when it isn't 0.">
   <div class="src">diagrams/TD1-03-reading-pytest.tldr</div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> How to read pytest's output.</p>
     <p><b>The [25%] / [100%]</b> = how far through <b>all</b> the tests pytest is, not how many passed. <code>collected 4 items</code>: test_example.py has 1 test → 1 of 4 = <b>25%</b>. test_assertions.py adds 3 more → 4 of 4 = <b>100%</b>, even with the F.</p>
     <p>The three errors from the lesson:</p>
     <ul>
@@ -188,6 +196,7 @@ def test_add_two_numbers():
   </ol>
   <p class="muted small" style="margin-top:24px">Page: activity-pass-fail-not-found/</p>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Activity: a test appears, and everyone says pass, fail or not found.</p>
     <p>About 30 seconds a card; the first 6 are the core set. Space reveals. Every answer was run in real pytest.</p>
   </aside>
 </section>
@@ -218,6 +227,7 @@ def test_divide_by_zero():
 <script type="text/plain" data-file="test_shopping.py" data-step data-mode="replace" data-find=', "jam"]'>]</script>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> We write more kinds of assertions, ending with a shopping example.</p>
     <p><b>** CODE ALONG, about 6 minutes. **</b> Students: <code>test_assertions.py</code> and <code>test_shopping.py</code>. Run with <code>-v</code>: one line per test with its name. Two files in one command: pytest runs both.</p>
     <div class="typecode"><p class="th">TYPE THIS, in order</p>
     <p class="tf"><b>test_assertions.py</b> · part 1</p>
@@ -283,6 +293,7 @@ def test_get_multiple_inputs(monkeypatch):
     assert get_multiple_inputs() == 5 + 7</script>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> We test code that uses input and print: fake the keyboard with monkeypatch, and catch the screen with capsys.</p>
     <p><b>** CODE ALONG, about 5 minutes. **</b> Students: <code>test_input.py</code>, <code>test_print.py</code>.</p>
     <div class="typecode"><p class="th">TYPE THIS, in order</p>
     <p class="tf"><b>test_input.py</b> · part 1</p>
@@ -349,6 +360,7 @@ echo $?</pre>
   </div>
   <p class="bottomline">Same Python, same pytest, on every laptop and in CI. Exit code 0 = green.</p>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> What a Dockerfile for tests looks like.</p>
     <p><b>About 1 minute: explain the Dockerfile.</b> The demo is on the next slide.</p>
     <ul>
       <li>The Dockerfile is the curriculum's, word for word.</li>
@@ -380,6 +392,7 @@ CMD ["pytest"]</script>
 <script type="text/plain" data-file="example.py" data-step data-mode="replace" data-find="num_one - num_two">num_one + num_two</script>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> We run the same tests inside a Docker container.</p>
     <p><b>** YOUR DEMO, about 3 minutes. ** Students watch</b> (it's in Code Lab 1). <code>example.py</code> = the <b>code</b>, <code>test_example.py</code> = the <b>test</b>, <code>Dockerfile</code> = the <b>box</b> they run in. The other test files from today are in the folder too, so pytest runs all <b>8</b>.</p>
     <div class="typecode"><p class="th">TYPE THIS, in order</p>
     <p class="tf"><b>Dockerfile</b> (new file, no extension)</p>
@@ -430,6 +443,7 @@ echo $?</pre>
     </div>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Today was the basics. How to find the rest in the pytest docs.</p>
     <p><b>About 1 minute.</b> Show, don't read: click <b>Assertions</b>, scroll to <code>pytest.raises</code> (what we used for divide by zero). Click <b>Parametrize</b>: "one test, many inputs: handy for Roman Numerals." Click <b>All how-to guides</b>: "this is the menu; everything is here."</p>
     <p>Say: "Nobody memorizes this. Developers look things up all day. Search for one word, find the example, copy the pattern."</p>
     <p><b>Arrow keys:</b> after you click inside the docs, the arrows scroll the docs. Click the slide <b>outside</b> the docs (or use the presenter's Next) to move on.</p>
@@ -448,6 +462,7 @@ echo $?</pre>
     <p class="small">Run the tests first and watch them fail. Make one pass at a time. Then add a test for an edge case before you handle it.</p>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Walk through Homework Part I, top to bottom.</p>
     <p>Full steps on the class site (Homework Part I): fork → clone → <code>pip install pytest</code> → <code>pytest</code>.</p>
   </aside>
 </section>

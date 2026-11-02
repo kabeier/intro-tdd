@@ -26,6 +26,7 @@
   <h1>The same TDD, in JavaScript</h1>
   <p class="sub">Share code between files, then test it with Jest: describe, test, expect. Typed and run live.</p>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Today we do the same TDD in JavaScript: share code between files, then test it with Jest.</p>
     <p><b>Before class:</b> this deck open in <b>Chrome</b> with internet. In your own terminal Node works (<code>node --version</code>).</p>
     <p>Press <b>T</b>. Students: <code>mkdir tdd-jest</code>, <code>cd tdd-jest</code>, <code>code .</code></p>
     <p><b>Code slides:</b> type live from <b>TYPE THIS</b> in these notes, <b>Ctrl+S</b>, then type the command in the terminal. <b>Backup:</b> <b>N</b> types the next chunk, <b>R</b> runs.</p>
@@ -41,6 +42,7 @@
   </ul>
   <p>So first: how one JS file uses another.</p>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> In JavaScript a file shares nothing until you export it. That's the first job today.</p>
     <p>"Same Red-Green-Refactor as Lecture 1. The new part is JavaScript's import/export."</p>
     <p>We use Node's way: <code>module.exports</code> / <code>require</code>. The other way (<code>import</code>/<code>export</code>) comes with React, in a future lecture.</p>
   </aside>
@@ -65,6 +67,7 @@
 console.log(factorial(4));</script>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> We export a factorial function from one file and require it in another.</p>
     <p><b>** CODE ALONG, about 5 minutes. **</b> Students: <code>factorial.js</code>, <code>runner.js</code>.</p>
     <div class="typecode"><p class="th">TYPE THIS, in order</p>
     <p class="tf"><b>factorial.js</b> · part 1</p>
@@ -100,6 +103,7 @@ console.log(factorial(4));</code>, then save and run.</p>
   <img src="../diagrams/TD2-01-exports-require.png" alt="module.exports sends it out; require brings it in. factorial.js ends with module.exports = factorial; runner.js does const factorial = require(&quot;./factorial.js&quot;) and console.log(factorial(4)) prints 24. To export several things, myFaveNums.js does module.exports = { x, y, z } and runner.js does const { x, y, z } = require(&quot;./myFaveNums.js&quot;), then console.log(x, y, z) prints 1 2 3. ./ means the same folder as this file. Forget the export and you get factorial is not a function.">
   <div class="src">diagrams/TD2-01-exports-require.tldr</div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> A picture of how exports and require connect two files.</p>
     <p>"One thing: export it directly. Several: export an <b>object</b>, and destructure it when you require."</p>
     <p>Forget <code>module.exports</code> and <code>require</code> returns an empty object → <code>TypeError: factorial is not a function</code>.</p>
   </aside>
@@ -112,6 +116,7 @@ console.log(factorial(4));</code>, then save and run.</p>
 <script type="text/plain" data-file="package.json" data-step data-mode="replace" data-find='"test": "echo \"Error: no test specified\" &amp;&amp; exit 1"'>"test": "jest"</script>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> We set up Jest: package.json, a test script and npm install.</p>
     <p><b>** CODE ALONG, about 4 minutes. **</b> In this order:</p>
     <div class="typecode"><p class="th">TYPE THIS, in order</p>
     <p class="tf">First, in the terminal:</p><pre>npm init -y</pre>
@@ -141,6 +146,7 @@ npm test</pre>
   </table>
   <p class="bottomline">test() takes a description and a function to run later (a callback).</p>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> How Jest finds your tests, next to how pytest does it.</p>
     <ul>
       <li><code>test</code> and <code>expect</code> are given to you by Jest. No require needed.</li>
       <li><b>Callback:</b> a function you hand to another function, which calls it later.</li>
@@ -189,6 +195,7 @@ module.exports = factorial;</script>
 }</script>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> We write our first Jest test for factorial, and watch it run.</p>
     <p><b>** CODE ALONG, about 5 minutes. **</b> Students: <code>factorial.spec.js</code>.</p>
     <div class="typecode"><p class="th">TYPE THIS, in order</p>
     <p class="tf"><b>factorial.spec.js</b> · part 1</p>
@@ -221,6 +228,7 @@ test(&quot;tests factorial(4) = 24&quot;, () =&gt; {
   <img src="../diagrams/TD2-02-reading-jest.png" alt="Reading Jest: the badge, the list, then the story. Example output: FAIL ./factorial.spec.js; a cross next to tests factorial(4) = 24; then a bullet block for that test: expect(received).toBe(expected), Expected: 23, Received: 24, and the failing line 4 with a caret under the matcher; then Tests: 1 failed, 1 total. Key: PASS or FAIL per file; a check mark passed, a cross failed, a circle skipped. Expected is what you wrote in toBe; Received is what your code returned. The greater-than line is the failing line and the caret marks the matcher. Exit code 0 pass, 1 fail. Read Expected and Received first, then decide whether the test is wrong or the code is.">
   <div class="src">diagrams/TD2-02-reading-jest.tldr</div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> How to read Jest's output.</p>
     <p>"Expected is what <b>you</b> wrote. Received is what your <b>code</b> did. One of them is wrong: decide which."</p>
   </aside>
 </section>
@@ -259,6 +267,7 @@ describe("tests factorial for large numbers", () => {
 <script type="text/plain" data-file="factorial.spec.js" data-step data-mode="replace" data-find='describe("tests factorial for large numbers"'>xdescribe("tests factorial for large numbers"</script>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> We group tests with describe, and skip one with x.</p>
     <p><b>** CODE ALONG, about 5 minutes. **</b> Step 1 is long: <b>copy it from your notes</b> (click the block) or press <b>N</b>. Students can copy it from Code Lab 2.</p>
     <div class="typecode"><p class="th">TYPE THIS, in order</p>
     <p class="tf">Replace all of <b>factorial.spec.js</b> with (copy it: click the block):</p>
@@ -307,6 +316,7 @@ describe(&quot;tests factorial for large numbers&quot;, () =&gt; {
   </ol>
   <p class="muted small" style="margin-top:24px">Page: activity-pass-fail-skipped/</p>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Activity: a Jest test appears, and everyone says pass, fail or skipped.</p>
     <p>About 30 seconds a card; the first 6 are the core set. Every answer was run in real Jest 30.</p>
     <p>Key idea: <code>toBe</code> = the <b>same</b> thing (Object.is). Two arrays with the same contents are different arrays → use <code>toEqual</code>.</p>
   </aside>
@@ -342,6 +352,7 @@ echo $?</pre>
     </div>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> What a Dockerfile for Jest looks like.</p>
     <p><b>About 1 minute: explain the Dockerfile.</b> The demo is on the next slide. The Dockerfile is the curriculum's, word for word.</p>
     <ul>
       <li>Why package.json first: <code>npm install</code> only re-runs when package.json changes, so rebuilds after a code change are fast (Docker reuses that layer).</li>
@@ -402,6 +413,7 @@ CMD ["npm", "test"]</script>
 <script type="text/plain" data-file="factorial.js" data-step data-mode="replace" data-find="let product = 0;">let product = 1;</script>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> We run the Jest tests inside a Docker container.</p>
     <p><b>** YOUR DEMO, about 3 minutes. ** Students watch</b> (it's in Code Lab 2). <code>factorial.js</code> = the <b>code</b>, <code>factorial.spec.js</code> = the <b>tests</b> (with the skips from slide 9), <code>Dockerfile</code> = the <b>box</b> they run in.</p>
     <div class="typecode"><p class="th">TYPE THIS, in order</p>
     <p class="tf">In the terminal first (keeps your laptop's node_modules out of the image):</p><pre>echo node_modules &gt; .dockerignore</pre>
@@ -443,6 +455,7 @@ echo $?</pre>
   <img src="../diagrams/TD2-03-ci-pipeline.png" alt="In a team, a robot runs your tests on every push. git push, then docker build with the same Node or Python for everyone, then docker run --rm with npm test or pytest. Exit 0 means merge allowed; exit 1 means merge blocked. Why the container: works on my machine doesn't count; the same image runs the same tests on your laptop, your teammate's, and the CI server. Your tests are the gate: red tests mean nobody ships broken code by accident.">
   <div class="src">diagrams/TD2-03-ci-pipeline.tldr</div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Where this is going: tests running by themselves in a CI pipeline.</p>
     <p>"This is why we cared about exit codes. The CI server doesn't read the output: it reads 0 or 1."</p>
     <p>Examples students will meet: GitHub Actions running on every pull request.</p>
   </aside>
@@ -467,6 +480,7 @@ echo $?</pre>
     </div>
   </div>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Today was the basics. How to find the rest in the Jest docs.</p>
     <p><b>About 1 minute.</b> Show, don't read: <b>Using Matchers</b> (what we used today), then <b>Expect</b>: "every matcher, A to Z." Then the two pytest tabs for the Calculator homework.</p>
     <p>Say: "Nobody memorizes this. Developers look things up all day. Search for one word, find the example, copy the pattern."</p>
     <p><b>Arrow keys:</b> after you click inside the docs, the arrows scroll the docs. Click the slide <b>outside</b> the docs (or use the presenter's Next) to move on.</p>
@@ -483,6 +497,7 @@ echo $?</pre>
   </ol>
   <p class="bottomline">Red first: run the tests before you write any code.</p>
   <aside class="notes">
+    <p class="plan"><b>The plan:</b> Walk through Homework Part II, top to bottom.</p>
     <p>Full steps on the class site (Homework Part II). The Jest repos already have package.json: <code>npm install</code> installs Jest from it.</p>
   </aside>
 </section>
